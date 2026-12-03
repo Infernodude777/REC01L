@@ -1,6 +1,5 @@
 extends Node
 
-
 @export var stream: AudioStream
 @export var volume_db := -6.0
 @export_range(0.05, 5.0, 0.05) var overlap := 0.8
@@ -14,7 +13,6 @@ var fading := false
 var fade_time := 0.0
 
 const SILENT_DB := -80.0
-
 
 func _ready() -> void:
 	if stream == null:

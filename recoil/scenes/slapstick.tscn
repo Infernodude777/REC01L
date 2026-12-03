@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/slapstick/slapstick.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/slapstick.gd" id="2_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_health_bar.tscn" id="3_health_bar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.11
+height = 0.68
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.12
+height = 0.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.095
+
+[node name="Slapstick" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("2_enemy")
+max_health = 90.0
+chase_speed = 2.9
+speed_spread = 0.25
+size_spread = 0.06
+
+[node name="clown" type="Node3D" parent="."]
+transform = Transform3D(0.138, 0, 0, 0, 0.138, 0, 0, 0, 0.138, 0, 0, 0)
+
+[node name="Model" parent="clown" instance=ExtResource("1_model")]
+
+[node name="HealthBar" parent="." instance=ExtResource("3_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="HeadHurtbox" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+metadata/headshot = true
+
+[node name="Shape" type="CollisionShape3D" parent="HeadHurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_head")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.25
+target_desired_distance = 0.45
+path_max_distance = 2.5
+radius = 0.13
+height = 0.75

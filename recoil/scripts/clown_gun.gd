@@ -176,6 +176,7 @@ func _physics_process(delta: float) -> void:
 		burst_left = 0
 		return
 	fall_speed = velocity.y
+	stun_cooldown_timer = maxf(stun_cooldown_timer - delta, 0.0)
 	if player == null or not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player")
 	if player == null:

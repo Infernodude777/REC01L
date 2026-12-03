@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://crbeioylrhigp"]
+
+[ext_resource type="Script" uid="uid://cudt4anba4734" path="res://scripts/ammo_hud.gd" id="1_ammo_hud"]
+
+[node name="AmmoHud" type="CanvasLayer" unique_id=823724171]
+layer = 5
+script = ExtResource("1_ammo_hud")
+
+[node name="Panel" type="Control" parent="." unique_id=851243724]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -368.0
+offset_top = -112.0
+offset_right = -28.0
+offset_bottom = -38.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Panel" unique_id=1400386118]
+visible = false
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.82, 0.78, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "PISTOL  /  SLOT 1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Readout" type="Label" parent="Panel" unique_id=517880527]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 340.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(1, 0.9, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 44
+text = "10 / 10"
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c4rctxubad4o7"]
+
+[ext_resource type="Script" uid="uid://bpkhmpyuuwmx0" path="res://scripts/shockwave.gd" id="1_shockwave"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.93, 0.74, 0.9)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 0.86
+rings = 48
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.98, 0.88, 0.95)
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+radius = 0.12
+height = 0.24
+radial_segments = 16
+rings = 8
+
+[node name="Shockwave" type="Node3D" unique_id=462159570]
+script = ExtResource("1_shockwave")
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1306110843]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ring")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_ring")
+
+[node name="Flash" type="MeshInstance3D" parent="." unique_id=1020150957]
+material_override = SubResource("StandardMaterial3D_flash")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_flash")

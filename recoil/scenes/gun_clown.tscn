@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dbpn1d0w2du2u"]
+
+[ext_resource type="PackedScene" uid="uid://di0gs7f65khp1" path="res://assets/clown_gun/gun_clown.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://bracx3b4mte71" path="res://scripts/gun_clown.gd" id="2_gun_clown"]
+[ext_resource type="PackedScene" uid="uid://iokjachoj18o" path="res://scenes/gun.tscn" id="3_gun"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_health_bar.tscn" id="4_health_bar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.13
+height = 0.62
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.14
+height = 0.63
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.11
+
+[node name="GunClown" type="CharacterBody3D" unique_id=1166583281]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("2_gun_clown")
+
+[node name="clown" parent="." unique_id=1890473070 instance=ExtResource("1_model")]
+transform = Transform3D(0.1205, 0, 0, 0, 0.1205, 0, 0, 0, 0.1205, 0, 0, 0)
+
+[node name="GunHold" type="Marker3D" parent="clown" unique_id=1141020534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.24, 0.56)
+
+[node name="Gun" parent="clown/GunHold" unique_id=471293348 instance=ExtResource("3_gun")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="HealthBar" parent="." unique_id=287825771 instance=ExtResource("4_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1017625528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1147907926]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=958971262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.315, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="HeadHurtbox" type="Area3D" parent="." unique_id=845982183]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+metadata/headshot = true
+
+[node name="Shape" type="CollisionShape3D" parent="HeadHurtbox" unique_id=630578193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+shape = SubResource("SphereShape3D_head")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1894299892]
+path_desired_distance = 0.25
+target_desired_distance = 0.45
+path_max_distance = 2.5
+height = 0.65
+radius = 0.22

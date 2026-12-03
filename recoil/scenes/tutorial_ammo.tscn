@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dd4etvbwnikhs"]
+
+[ext_resource type="PackedScene" uid="uid://c2wgw46k1uurr" path="res://assets/bullet/bullet.glb" id="1_bullet"]
+[ext_resource type="Script" uid="uid://tjmou1oush0e" path="res://scripts/tutorial_ammo.gd" id="2_ammo"]
+
+[node name="TutorialAmmo" type="Node3D" unique_id=616771723]
+script = ExtResource("2_ammo")
+
+[node name="Model" parent="." instance=ExtResource("1_bullet")]

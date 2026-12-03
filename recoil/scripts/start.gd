@@ -1,7 +1,6 @@
 extends Control
 
-const GAME_SCENE := "res://scenes/main.tscn"
-const INTRO_SCENE := "res://scenes/intro.tscn"
+const GAME_SCENE := "res://scenes/level_select.tscn"
 const LOGO_START_Y := -240.0
 const LOGO_FALL_TIME := 0.9
 const BUTTON_START_GAP := 80.0
@@ -16,7 +15,6 @@ const BUTTON_STAGGER := 0.07
 var leaving := false
 var game_scene: PackedScene
 
-
 func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -24,7 +22,6 @@ func _ready() -> void:
 	quit_button.pressed.connect(quit_game)
 	_request_game_scene()
 	animate_in()
-
 
 func _request_game_scene() -> void:
 	if ResourceLoader.has_cached(GAME_SCENE):
@@ -34,19 +31,16 @@ func _request_game_scene() -> void:
 	ResourceLoader.load_threaded_request(GAME_SCENE)
 	set_process(true)
 
-
 func _process(_delta: float) -> void:
 	_poll_game_scene()
 	if game_scene != null:
 		set_process(false)
-
 
 func _poll_game_scene() -> void:
 	if game_scene != null:
 		return
 	if ResourceLoader.load_threaded_get_status(GAME_SCENE) == ResourceLoader.THREAD_LOAD_LOADED:
 		game_scene = ResourceLoader.load_threaded_get(GAME_SCENE)
-
 
 func animate_in() -> void:
 	var logo_target := logo.position.y
@@ -73,10 +67,8 @@ func animate_in() -> void:
 	if last_tween != null:
 		last_tween.finished.connect(_on_animate_in_finished)
 
-
 func _on_animate_in_finished() -> void:
 	play_button.grab_focus()
-
 
 func play() -> void:
 	if leaving:
@@ -87,10 +79,9 @@ func play() -> void:
 	get_tree().paused = false
 	_poll_game_scene()
 	if game_scene != null:
-		get_tree().change_scene_to_packed(game_scene)
+		Transition.change_scene_to_packed(game_scene)
 	else:
-		get_tree().change_scene_to_file(GAME_SCENE)
-
+		Transition.change_scene(GAME_SCENE)
 
 func quit_game() -> void:
 	if leaving:
@@ -98,5 +89,4 @@ func quit_game() -> void:
 	leaving = true
 	play_button.disabled = true
 	quit_button.disabled = true
-	get_tree().paused = false
-	get_tree().change_scene_to_file(INTRO_SCENE)
+	get_tree().quit()

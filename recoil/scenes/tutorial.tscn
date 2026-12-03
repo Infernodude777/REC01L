@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cku8nflw5udpe"]
+
+[ext_resource type="PackedScene" uid="uid://d4kiu0ahol26k" path="res://scenes/arena.tscn" id="1_arena"]
+[ext_resource type="PackedScene" uid="uid://caus6dlj6484m" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://bemdg6dxt8w3y" path="res://scripts/tutorial.gd" id="3_tutorial"]
+[ext_resource type="PackedScene" uid="uid://g12xyo55eh5i" path="res://scenes/tutorial_target.tscn" id="4_target"]
+[ext_resource type="PackedScene" path="res://scenes/crosshair.tscn" id="5_crosshair"]
+[ext_resource type="PackedScene" uid="uid://bft345k6r3kfc" path="res://scenes/vignette.tscn" id="6_vignette"]
+[ext_resource type="PackedScene" path="res://scenes/bgmusic.tscn" id="7_bgmusic"]
+[ext_resource type="PackedScene" uid="uid://dk2gnertqmvg3" path="res://scenes/jump_pad.tscn" id="8_pad"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_objective"]
+bg_color = Color(0.03, 0.03, 0.045, 0.88)
+border_width_bottom = 2
+border_color = Color(0.45, 0.16, 0.2, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Tutorial" type="Node3D" unique_id=1828753977]
+script = ExtResource("3_tutorial")
+
+[node name="BGMusic" parent="." unique_id=612676200 instance=ExtResource("7_bgmusic")]
+
+[node name="Arena" parent="." unique_id=1431884174 instance=ExtResource("1_arena")]
+
+[node name="Player" parent="." unique_id=1401402570 instance=ExtResource("2_player")]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 0.6, 2)
+
+[node name="Target" parent="." unique_id=191051428 instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -1.5)
+
+[node name="Props" type="Node3D" parent="." unique_id=1023098809]
+
+[node name="JumpPad" parent="Props" unique_id=1244212952 instance=ExtResource("8_pad")]
+transform = Transform3D(0.755, 0, 0, 0, 0.755, 0, 0, 0, 0.755, -1.2210131, 0.56, -0.61069083)
+
+[node name="AmmoSpot" type="Marker3D" parent="." unique_id=1377713075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, -0.4)
+
+[node name="Vignette" parent="." unique_id=1200430359 instance=ExtResource("6_vignette")]
+
+[node name="Crosshair" parent="." unique_id=1015310126 instance=ExtResource("5_crosshair")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=312977508]
+layer = 20
+
+[node name="Objective" type="Panel" parent="HUD" unique_id=40572609]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 26.0
+offset_right = 310.0
+offset_bottom = 158.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_objective")
+
+[node name="Margin" type="MarginContainer" parent="HUD/Objective" unique_id=607671963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Objective/Margin" unique_id=1249795630]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="StepLabel" type="Label" parent="HUD/Objective/Margin/VBox" unique_id=2105249413]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.64, 1)
+theme_override_font_sizes/font_size = 16
+text = "STEP 1 / 8"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUD/Objective/Margin/VBox" unique_id=682327301]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.02, 0.03, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "LOOK AROUND"
+horizontal_alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="HUD/Objective/Margin/VBox" unique_id=494146345]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.9, 0.87, 1)
+theme_override_font_sizes/font_size = 20
+text = "Move the mouse to look around the tent."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Result" type="Label" parent="HUD" unique_id=1995450774]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.02, 0.03, 0.95)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "TUTORIAL COMPLETE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkipHint" type="Label" parent="HUD" unique_id=577141397]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -52.0
+offset_right = 320.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.82, 0.78, 0.72, 0.75)
+theme_override_font_sizes/font_size = 16
+text = "Press [TAB] to skip the tutorial"
+horizontal_alignment = 1
+vertical_alignment = 2
+

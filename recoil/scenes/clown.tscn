@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://b77tp1y58oyqt"]
+[gd_scene load_steps=7 format=3 uid="uid://b77tp1y58oyqt"]
 
 [ext_resource type="PackedScene" uid="uid://8im3pm1guh75" path="res://assets/clown/clown.glb" id="1_suuv3"]
 [ext_resource type="Script" uid="uid://ctucl5s0hja00" path="res://scripts/clown.gd" id="2_clown"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_health_bar.tscn" id="3_health_bar"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.13
@@ -21,6 +22,9 @@ script = ExtResource("2_clown")
 
 [node name="clown" parent="." unique_id=1802134170 instance=ExtResource("1_suuv3")]
 transform = Transform3D(0.1205, 0, 0, 0, 0.1205, 0, 0, 0, 0.1205, 0, 0, 0)
+
+[node name="HealthBar" parent="." instance=ExtResource("3_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
 
 [node name="Body" type="CollisionShape3D" parent="." unique_id=1475235650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.295, 0)

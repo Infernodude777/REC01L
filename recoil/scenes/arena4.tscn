@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/arena/arena4.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://dk2gnertqmvg3" path="res://scenes/jump_pad.tscn" id="2_pad"]
+
+[sub_resource type="Environment" id="Environment_arena4"]
+background_mode = 1
+background_color = Color(0.004, 0.005, 0.015, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.55, 0.85, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 3
+tonemap_exposure = 1.0
+adjustment_enabled = true
+adjustment_saturation = 1.06
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.07
+glow_hdr_threshold = 1.35
+fog_enabled = true
+fog_light_color = Color(0.05, 0.08, 0.2, 1)
+fog_light_energy = 0.3
+fog_density = 0.004
+fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.004
+volumetric_fog_albedo = Color(0.2, 0.4, 0.8, 1)
+volumetric_fog_emission = Color(0.02, 0.03, 0.1, 1)
+volumetric_fog_length = 50.0
+
+[node name="Arena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_arena4")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866025, 0, 0.866025, 0.5, 0, 12, 0)
+light_color = Color(0.65, 0.78, 1, 1)
+light_energy = 0.45
+shadow_enabled = false
+
+[node name="Fill" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0.574, 0.819, 0, 0.819, -0.574, 0, 10, 0)
+light_color = Color(0.55, 0.3, 0.9, 1)
+light_energy = 0.22
+
+[node name="NeonCyan" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -12)
+light_color = Color(0.2, 0.9, 1, 1)
+light_energy = 1.8
+omni_range = 22.0
+
+[node name="NeonMagenta" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, 1.5)
+light_color = Color(1, 0.2, 0.8, 1)
+light_energy = 1.3
+omni_range = 14.0
+
+[node name="NeonCyanRight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -6)
+light_color = Color(0.2, 0.9, 1, 1)
+light_energy = 1.3
+omni_range = 15.0
+
+[node name="NeonGold" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -15)
+light_color = Color(1, 0.75, 0.3, 1)
+light_energy = 0.9
+omni_range = 13.0
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="JumpPads" type="Node3D" parent="."]
+
+[node name="JumpPad1" parent="JumpPads" instance=ExtResource("2_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.413215, 0.5490124, -9.856926)
+
+[node name="JumpPad2" parent="JumpPads" instance=ExtResource("2_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0813494, 0.55310726, -1.0840478)
+
+[node name="JumpPad3" parent="JumpPads" instance=ExtResource("2_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2751408, 0.5610427, -5.8353767)

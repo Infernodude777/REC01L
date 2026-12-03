@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://assets/clown_gun/gun_clown.glb" id="1_model"]
 [ext_resource type="Script" path="res://scripts/clown_gun.gd" id="2_gun_clown"]
 [ext_resource type="PackedScene" path="res://scenes/gun.tscn" id="3_gun"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_health_bar.tscn" id="4_health_bar"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.13
@@ -25,6 +26,9 @@ size_spread = 0.08
 
 [node name="clown" parent="." instance=ExtResource("1_model")]
 transform = Transform3D(0.1205, 0, 0, 0, 0.1205, 0, 0, 0, 0.1205, 0, 0, 0)
+
+[node name="HealthBar" parent="." instance=ExtResource("4_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
 
 [node name="GunHold" type="Marker3D" parent="clown"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.685, 0.8)

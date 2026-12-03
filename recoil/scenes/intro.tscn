@@ -23,7 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_intro")
-next_scene = "res://scenes/start.tscn"
+next_scene = "res://scenes/tutorial.tscn"
 
 [node name="Background" type="TextureRect" parent="." unique_id=1853788262]
 modulate = Color(0.6, 0.56, 0.62, 1)

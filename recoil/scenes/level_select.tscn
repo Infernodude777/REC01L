@@ -1,0 +1,1445 @@
+[gd_scene format=3 uid="uid://canax3uxeb76y"]
+
+[ext_resource type="Script" uid="uid://myyeuc4canpx" path="res://scripts/level_select.gd" id="1_3shnc"]
+[ext_resource type="Theme" path="res://assets/fonts/kn_yuanmo_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://c20bnyipsndk5" path="res://2d Assets/cover.png" id="3_cover"]
+[ext_resource type="PackedScene" uid="uid://b4e4ib0muah0f" path="res://scenes/zen_popup.tscn" id="4_zen"]
+[ext_resource type="PackedScene" path="res://scenes/shop_popup.tscn" id="5_shop"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
+bg_color = Color(0.05, 0.025, 0.035, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.16, 0.15, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 24
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level"]
+bg_color = Color(0.1, 0.045, 0.055, 0.92)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.12, 0.13, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_pressed"]
+bg_color = Color(0.26, 0.1, 0.1, 1)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_hover"]
+bg_color = Color(0.19, 0.07, 0.075, 0.98)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.25, 0.22, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.4, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.09, 0.04, 0.05, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.15, 0.16, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_pressed"]
+bg_color = Color(0.24, 0.09, 0.09, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_hover"]
+bg_color = Color(0.17, 0.06, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.4, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_zen"]
+bg_color = Color(0.16, 0.055, 0.035, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.55, 0.2, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_zen_pressed"]
+bg_color = Color(0.34, 0.14, 0.06, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_zen_hover"]
+bg_color = Color(0.26, 0.105, 0.045, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.82, 0.45, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="SystemFont" id="SystemFont_emoji"]
+font_names = PackedStringArray("Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Symbol")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cart"]
+bg_color = Color(0.1, 0.045, 0.055, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.16, 0.15, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cart_pressed"]
+bg_color = Color(0.26, 0.1, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.6, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cart_hover"]
+bg_color = Color(0.19, 0.07, 0.075, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.4, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 16
+shadow_offset = Vector2(0, 6)
+
+[node name="LevelSelect" type="Control" unique_id=388522478]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_3shnc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1530518172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_cover")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=318820261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.015, 0.03, 0.58)
+
+[node name="Board" type="CenterContainer" parent="." unique_id=999451051]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Board" unique_id=1009698221]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_board")
+
+[node name="Margin" type="MarginContainer" parent="Board/Panel" unique_id=2087591157]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 26
+
+[node name="Content" type="VBoxContainer" parent="Board/Panel/Margin" unique_id=665392269]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="VBoxContainer" parent="Board/Panel/Margin/Content" unique_id=886975910]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Board/Panel/Margin/Content/Header" unique_id=1279260409]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.04, 0.05, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 50
+text = "SELECT LEVEL"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Board/Panel/Margin/Content/Header" unique_id=1640900200]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.52, 0.43, 1)
+theme_override_font_sizes/font_size = 14
+text = "YEAH U AINT WINNIN A SINGLE ONE CHUMP"
+horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Board/Panel/Margin/Content" unique_id=120035005]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.62, 0.2, 0.17, 0.9)
+
+[node name="Tabs" type="HBoxContainer" parent="Board/Panel/Margin/Content" unique_id=1495133590]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StageHeader" type="Label" parent="Board/Panel/Margin/Content" unique_id=1495133589]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.04, 0.05, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "TUTORIAL + LEVELS 1-4"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Board/Panel/Margin/Content" unique_id=1452073781]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Pad" type="MarginContainer" parent="Board/Panel/Margin/Content/Scroll" unique_id=1452073782]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Levels" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad" unique_id=1495133588]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Tutorial" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1572251731]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Tutorial" unique_id=1107994165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Tutorial/Row" unique_id=2021306202]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Tutorial/Row" unique_id=148556349]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Tutorial/Row" unique_id=347200640]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Tutorial/Row/Info" unique_id=1367554297]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "TUTORIAL"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Tutorial/Row" unique_id=1270209372]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Tutorial/Row" unique_id=1295752869]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level1" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1576729183]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level1" unique_id=114735343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level1/Row" unique_id=5462816]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level1/Row" unique_id=1727113698]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level1/Row" unique_id=1565560175]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level1/Row/Info" unique_id=2139728279]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 1"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level1/Row" unique_id=1393691612]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level1/Row" unique_id=738567763]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level2" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1878632022]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level2" unique_id=273545849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level2/Row" unique_id=1284574578]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "02"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level2/Row" unique_id=2130087446]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level2/Row" unique_id=1509538991]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level2/Row/Info" unique_id=1756884148]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 2"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level2/Row" unique_id=558599980]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level2/Row" unique_id=1584095706]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level3" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1122802353]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level3" unique_id=260103980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level3/Row" unique_id=1996442746]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "03"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level3/Row" unique_id=1266705080]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level3/Row" unique_id=320753869]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level3/Row/Info" unique_id=1266603307]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 3"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level3/Row" unique_id=1548304745]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level3/Row" unique_id=1184904757]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level4" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1168373452]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level4" unique_id=1382040162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level4/Row" unique_id=21279301]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "04"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level4/Row" unique_id=409467138]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level4/Row" unique_id=391924944]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level4/Row/Info" unique_id=554173211]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 4"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level4/Row" unique_id=1740237690]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level4/Row" unique_id=808336597]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level5" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1967017959]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level5" unique_id=1155201605]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level5/Row" unique_id=1041701583]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "05"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level5/Row" unique_id=889177652]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level5/Row" unique_id=298717433]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level5/Row/Info" unique_id=612015872]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 5"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level5/Row" unique_id=130316262]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level5/Row" unique_id=349773563]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level6" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1350000601]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level6" unique_id=1350000602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level6/Row" unique_id=1350000603]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "06"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level6/Row" unique_id=1350000604]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level6/Row" unique_id=1350000605]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level6/Row/Info" unique_id=1350000606]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 6"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level6/Row" unique_id=1350000607]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level6/Row" unique_id=1350000608]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level7" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1350000701]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level7" unique_id=1350000702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level7/Row" unique_id=1350000703]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "07"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level7/Row" unique_id=1350000704]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level7/Row" unique_id=1350000705]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level7/Row/Info" unique_id=1350000706]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 7"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level7/Row" unique_id=1350000707]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level7/Row" unique_id=1350000708]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level8" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1350000801]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level8" unique_id=1350000802]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level8/Row" unique_id=1350000803]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "08"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level8/Row" unique_id=1350000804]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level8/Row" unique_id=1350000805]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level8/Row/Info" unique_id=1350000806]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 8"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level8/Row" unique_id=1350000807]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level8/Row" unique_id=1350000808]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level9" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1350000901]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level9" unique_id=1350000902]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level9/Row" unique_id=1350000903]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "09"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level9/Row" unique_id=1350000904]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level9/Row" unique_id=1350000905]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level9/Row/Info" unique_id=1350000906]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 9"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level9/Row" unique_id=1350000907]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level9/Row" unique_id=1350000908]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level10" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=537420883]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level10" unique_id=1738060151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level10/Row" unique_id=956127779]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level10/Row" unique_id=1892901915]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level10/Row" unique_id=864728213]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level10/Row/Info" unique_id=749519890]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 10"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level10/Row" unique_id=1223015946]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level10/Row" unique_id=1496971526]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level11" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=2039460905]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level11" unique_id=793433404]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level11/Row" unique_id=907480665]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level11/Row" unique_id=879631039]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level11/Row" unique_id=1157802648]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level11/Row/Info" unique_id=2066555050]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 11"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level11/Row" unique_id=1106639840]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level11/Row" unique_id=635000291]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level12" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=736715541]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level12" unique_id=436257477]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level12/Row" unique_id=1597694302]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level12/Row" unique_id=199239863]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level12/Row" unique_id=1511943366]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level12/Row/Info" unique_id=589163943]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 12"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level12/Row" unique_id=1356323161]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level12/Row" unique_id=1946229896]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level13" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=545468778]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level13" unique_id=1379446380]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level13/Row" unique_id=1637025220]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "13"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level13/Row" unique_id=1375504153]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level13/Row" unique_id=1100377890]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level13/Row/Info" unique_id=1952464885]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 13"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level13/Row" unique_id=922193090]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level13/Row" unique_id=1124434117]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level14" type="Button" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels" unique_id=1707502283]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+
+[node name="Row" type="HBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level14" unique_id=2101131175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Number" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level14/Row" unique_id=1597541597]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.42, 1)
+theme_override_font_sizes/font_size = 34
+text = "14"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level14/Row" unique_id=1205850613]
+custom_minimum_size = Vector2(2, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.2, 0.18, 0.6)
+
+[node name="Info" type="VBoxContainer" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level14/Row" unique_id=1976958292]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level14/Row/Info" unique_id=1559947298]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 23
+text = "LEVEL 14"
+
+[node name="Kills" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level14/Row" unique_id=1530151901]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Arrow" type="Label" parent="Board/Panel/Margin/Content/Scroll/Pad/Levels/Level14/Row" unique_id=821537909]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = ">"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="Board/Panel/Margin/Content" unique_id=1585645819]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Back" type="Button" parent="Board/Panel/Margin/Content/Footer" unique_id=1698440848]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.92, 0.84, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_back")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+text = "BACK"
+
+[node name="Zen" type="Button" parent="Board/Panel/Margin/Content/Footer" unique_id=1912453302]
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_zen")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_zen_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_zen_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+text = "ZEN MODE"
+
+[node name="Cart" type="Button" parent="." unique_id=1203948571]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 22.0
+offset_right = -24.0
+offset_bottom = 86.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("SystemFont_emoji")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_cart")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cart_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cart_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_level_focus")
+text = "🛒"
+
+[node name="ZenPopup" parent="." unique_id=634661515 instance=ExtResource("4_zen")]
+layout_mode = 1
+
+[node name="ShopPopup" parent="." unique_id=1796914143 instance=ExtResource("5_shop")]
+layout_mode = 1

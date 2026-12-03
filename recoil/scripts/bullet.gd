@@ -4,27 +4,48 @@ const IMPACT_SCENE := preload("res://scenes/impact.tscn")
 
 @export var speed := 20.0
 @export var damage := 34.0
-@export var gravity := 16.0
-@export var restitution := 0.8
-@export var impact_loss := 0.62
-@export var stop_energy := 2.0
-@export var hop := 3.2
-@export var max_bounces := 24
+@export var gravity := 8.0
+@export var bounce_keep := 0.72
+@export var hop := 1.0
+@export var max_bounces := 4
+@export var bank_power := 1.0
+@export var knockback := 0.0
+
 @export var rest_offset := 0.11
+@export var model_length := 0.64
+@export var tracer_length := 0.88
+@export var tracer_radius := 0.024
+@export var tracer_color := Color(1.0, 0.66, 0.22)
 @export_flags_3d_physics var hit_layer := 1 | 2
 @export var body_color := Color(0, 0, 0, 0)
 @export var shooter: Node3D
 @export var pickable := true
 @export var rest_lifetime := 5.0
 
+@export_group("Resting")
+@export var floor_normal_y := 0.7
+@export var surface_clearance := 0.10
+@export var rest_probe_radius := 0.06
+
+@export_group("Banks")
+@export var wall_normal_y := 0.5
+@export var bank_damage_step := 0.30
+@export var bank_damage_cap := 2.2
+@export var bank_refund := 1
+
 var direction := Vector3.FORWARD
 var shooter_rid: RID
 
 var velocity := Vector3.ZERO
 var bounces := 0
+var banks := 0
+var refunded := false
+var base_damage := 0.0
+var last_target: Node = null
 var prepared := false
 var resting := false
 var hit_lock := 0.0
+var rest_probe: Shape3D
 
 func _ready() -> void:
 	add_to_group("bullet")
@@ -32,6 +53,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not prepared:
 		prepared = true
+		base_damage = damage
 		velocity = direction * speed
 		prepare_visual()
 	hit_lock = maxf(hit_lock - delta, 0.0)
@@ -70,9 +92,15 @@ func _physics_process(delta: float) -> void:
 		face_travel()
 		return
 	if target != null:
-		if hit_lock <= 0.0:
-			target.take_hit(damage, collider.get_meta("headshot", false))
+		var fresh := hit_lock <= 0.0 or (banks > 0 and target != last_target)
+		if fresh:
+			last_target = target
+			target.set_meta("bank_bonus", mini(banks, 2))
+			target.take_hit(hit_damage(), collider.get_meta("headshot", false))
+			if knockback > 0.0 and target.has_method("knockback"):
+				target.call("knockback", velocity.normalized(), knockback, knockback * 0.55, 0.22)
 			hit_lock = 0.25
+			refund_bank_round()
 		spawn_impact(point)
 		global_position = to
 		face_travel()
@@ -84,29 +112,39 @@ func bounce(point: Vector3, normal: Vector3) -> void:
 	bounces += 1
 	var energy := velocity.length()
 	spawn_impact(point)
-	velocity = velocity.bounce(normal) * restitution * impact_loss
+	if absf(normal.y) < wall_normal_y:
+		banks += 1
+	velocity = velocity.bounce(normal) * bounce_keep
 	if normal.y > 0.6:
 		velocity.y = maxf(velocity.y, minf(hop, velocity.length() * 1.4))
 	trigger_warp(point, energy)
-	if energy < stop_energy or bounces > max_bounces:
+	if bounces >= max_bounces and normal.y >= floor_normal_y:
 		if settle(point, normal):
 			return
-		bounces = 0
 	var heading := velocity.normalized()
-	global_position = point + normal * 0.03 + heading * 0.02
+	global_position = point + normal * surface_clearance + heading * 0.02
 	face_travel()
 
+func bank_scale() -> float:
+	return minf(1.0 + bank_damage_step * banks * bank_power, bank_damage_cap)
+
+func hit_damage() -> float:
+	var base := base_damage if base_damage > 0.0 else damage
+	return base * bank_scale()
+
+func refund_bank_round() -> void:
+	if refunded or banks <= 0 or shooter == null or not is_instance_valid(shooter):
+		return
+	if not shooter.has_method("refund_round"):
+		return
+	refunded = true
+	shooter.refund_round(bank_refund)
+
 func settle(point: Vector3, normal: Vector3) -> bool:
-	var from := point + Vector3.UP * 0.08
-	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 0.7, 1)
-	query.collide_with_areas = false
-	if shooter_rid.is_valid():
-		query.exclude = [shooter_rid]
-	var result := get_world_3d().direct_space_state.intersect_ray(query)
-	if result.is_empty():
-		global_position = point + normal * 0.03
+	var rest := point + normal * rest_offset
+	if not rest_clear(rest):
 		return false
-	global_position = (result.position as Vector3) + Vector3.UP * rest_offset
+	global_position = rest
 	var flat := Vector3(randf() - 0.5, 0.0, randf() - 0.5)
 	if flat.length_squared() < 0.0001:
 		flat = Vector3.RIGHT
@@ -114,10 +152,31 @@ func settle(point: Vector3, normal: Vector3) -> bool:
 	velocity = Vector3.ZERO
 	resting = true
 	set_physics_process(false)
+	var tracer := get_node_or_null("Tracer") as Node3D
+	if tracer != null:
+		tracer.visible = false
 	add_to_group("shell")
 	if not pickable:
 		get_tree().create_timer(rest_lifetime).timeout.connect(_expire)
 	return true
+
+func rest_clear(point: Vector3) -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = rest_shape()
+	query.collision_mask = 1
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	query.transform = Transform3D(Basis(), point)
+	if shooter_rid.is_valid():
+		query.exclude = [shooter_rid]
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+func rest_shape() -> Shape3D:
+	if rest_probe == null:
+		var sphere := SphereShape3D.new()
+		sphere.radius = rest_probe_radius
+		rest_probe = sphere
+	return rest_probe
 
 func is_pickable() -> bool:
 	return pickable
@@ -150,6 +209,7 @@ func face_travel() -> void:
 func prepare_visual() -> void:
 	apply_body_color()
 	fit_model()
+	build_tracer()
 	face_travel()
 
 func is_shooter_part(target: Node) -> bool:
@@ -195,12 +255,37 @@ func fit_model() -> void:
 	var longest := maxf(box.size.x, maxf(box.size.y, box.size.z))
 	if longest <= 0.0:
 		return
-	var fit := 0.6 / longest
+	var fit := model_length / longest
 	var model := get_child(0) as Node3D
 	if model == null:
 		return
 	var fitted := global_transform * Transform3D(Basis().scaled(Vector3.ONE * fit), -box.get_center() * fit)
 	model.global_transform = fitted * origin_inverse * model.global_transform
+
+func build_tracer() -> void:
+	if has_node("Tracer"):
+		return
+	var mesh := CylinderMesh.new()
+	mesh.height = tracer_length
+	mesh.top_radius = tracer_radius
+	mesh.bottom_radius = tracer_radius
+	mesh.radial_segments = 6
+	mesh.rings = 1
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.albedo_color = Color(tracer_color, 0.8)
+	material.emission_enabled = true
+	material.emission = tracer_color
+	material.emission_energy_multiplier = 2.0
+	var streak := MeshInstance3D.new()
+	streak.name = "Tracer"
+	streak.mesh = mesh
+	streak.material_override = material
+	streak.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	streak.rotation = Vector3(PI * 0.5, 0.0, 0.0)
+	streak.position = Vector3(0.0, 0.0, tracer_length * 0.5)
+	add_child(streak)
 
 func spawn_impact(point: Vector3) -> void:
 	var parent := get_tree().current_scene

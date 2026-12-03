@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://cxywekspgiu0m"]
+
+[ext_resource type="Script" uid="uid://cgltloaqpb5pg" path="res://scripts/end_card.gd" id="1_card"]
+[ext_resource type="Theme" path="res://assets/fonts/kn_yuanmo_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://bnk18voiqw3fn" path="res://2d Assets/intro/circus_background.png" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://cid1thvlnqvhc" path="res://2d Assets/intro/punch_clown.png" id="4_punch"]
+[ext_resource type="Texture2D" uid="uid://b51fgivwp77s1" path="res://2d Assets/intro/shooter_clown.png" id="5_shooter"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+bg_color = Color(0.03, 0.03, 0.045, 0.92)
+border_width_top = 1
+border_color = Color(0.45, 0.16, 0.2, 0.85)
+
+[node name="EndCard" type="Control" unique_id=734415957]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_card")
+
+[node name="Background" type="TextureRect" parent="." unique_id=197846954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Characters" type="Control" parent="." unique_id=219416414]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CharacterLeft" type="TextureRect" parent="Characters" unique_id=2043567817]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -560.0
+offset_right = 460.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_punch")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CharacterRight" type="TextureRect" parent="Characters" unique_id=1365383253]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -560.0
+offset_right = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_shooter")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DialogueUI" type="Panel" parent="." unique_id=1920827056]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.64
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueUI" unique_id=326107309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 34
+
+[node name="VBox" type="VBoxContainer" parent="DialogueUI/MarginContainer" unique_id=960985210]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Speaker" type="Label" parent="DialogueUI/MarginContainer/VBox" unique_id=1372369094]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.55, 1)
+theme_override_font_sizes/font_size = 24
+text = "THE CLOWNS"
+
+[node name="Title" type="Label" parent="DialogueUI/MarginContainer/VBox" unique_id=657840866]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.04, 0.05, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 58
+text = "YOU WIN"
+
+[node name="ContinueIndicator" type="Label" parent="DialogueUI" unique_id=705603754]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -42.0
+offset_right = -32.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.82, 0.78, 0.72, 0.75)
+theme_override_font_sizes/font_size = 16
+text = "Click or press [Space] to continue"
+horizontal_alignment = 2
+vertical_alignment = 2

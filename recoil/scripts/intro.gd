@@ -54,7 +54,6 @@ var dialog: Array = DIALOGUE
 var sfx: AudioStreamPlayer
 var fade: ColorRect
 
-
 func _ready() -> void:
 	if not lines.is_empty():
 		dialog = lines
@@ -93,7 +92,6 @@ func prefetch_game_scene() -> void:
 	if ResourceLoader.has_cached(GAME_SCENE):
 		return
 	ResourceLoader.load_threaded_request(GAME_SCENE)
-
 
 func prewarm_effects() -> void:
 	var viewport := SubViewport.new()
@@ -191,9 +189,6 @@ func end_intro() -> void:
 	continue_indicator.visible = false
 	sfx.stop()
 
-	var tween := create_tween()
-	tween.tween_property(fade, "color:a", 1.0, FADE_TIME)
-	await tween.finished
 	await get_tree().create_timer(0.25).timeout
 	get_tree().paused = false
-	get_tree().change_scene_to_file(next_scene if next_scene != "" else GAME_SCENE)
+	Transition.change_scene(next_scene if next_scene != "" else GAME_SCENE, FADE_TIME)

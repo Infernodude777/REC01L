@@ -10,11 +10,20 @@ extends Control
 @export_group("Colours")
 @export var tint := Color(1, 1, 1, 0.95)
 @export var outline_tint := Color(0, 0, 0, 0.6)
+@export var empty_tint := Color(1, 0.22, 0.22, 0.95)
+
+var empty_state := false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	resized.connect(queue_redraw)
+	queue_redraw()
+
+func set_empty(empty: bool) -> void:
+	if empty_state == empty:
+		return
+	empty_state = empty
 	queue_redraw()
 
 func center() -> Vector2:
@@ -30,7 +39,7 @@ func _draw() -> void:
 	var dirs := [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
 
 	for outline_pass in [true, false]:
-		var colour := outline_tint if outline_pass else tint
+		var colour := outline_tint if outline_pass else (empty_tint if empty_state else tint)
 		var width := (thick + rim * 2.0) if outline_pass else thick
 		for dir in dirs:
 			draw_line(mid + dir * gap, mid + dir * (gap + arm), colour, width)

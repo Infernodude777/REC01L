@@ -1,0 +1,876 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Theme" path="res://assets/fonts/kn_yuanmo_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/shop_popup.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.025, 0.035, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.16, 0.15, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 28
+shadow_offset = Vector2(0, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_row"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.045, 0.055, 0.92)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.12, 0.13, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_buy"]
+bg_color = Color(0.16, 0.055, 0.035, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.55, 0.2, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_buy_hover"]
+bg_color = Color(0.26, 0.105, 0.045, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.82, 0.45, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_buy_pressed"]
+bg_color = Color(0.34, 0.14, 0.06, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_buy_disabled"]
+bg_color = Color(0.07, 0.035, 0.04, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.26, 0.15, 0.14, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.09, 0.04, 0.05, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.15, 0.16, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_hover"]
+bg_color = Color(0.17, 0.06, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.4, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_pressed"]
+bg_color = Color(0.24, 0.09, 0.09, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.4, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="ShopPopup" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.005, 0.015, 0.74)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 26
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.04, 0.05, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+text = "SHOP"
+vertical_alignment = 1
+
+[node name="Balance" type="HBoxContainer" parent="Center/Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Header/Balance"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.52, 0.43, 1)
+theme_override_font_sizes/font_size = 14
+text = "COINS"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Header/Balance"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Center/Panel/Margin/Content"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.62, 0.2, 0.17, 0.9)
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/Content"]
+custom_minimum_size = Vector2(0, 288)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Pad" type="MarginContainer" parent="Center/Panel/Margin/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 12
+
+[node name="Items" type="VBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ExtraDamage" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraDamage"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraDamage/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "EXTRA DAMAGE"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraDamage/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "25"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraDamage/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="ExtraHp" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraHp"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraHp/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "EXTRA HP"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraHp/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "15"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraHp/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="ExtraBouncy" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraBouncy"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraBouncy/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "EXTRA BOUNCY"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraBouncy/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "40"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraBouncy/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="FireRate" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/FireRate"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/FireRate/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "FASTER TRIGGER"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/FireRate/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/FireRate/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="DoubleAmmo" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DoubleAmmo"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DoubleAmmo/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "DOUBLE AMMO"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DoubleAmmo/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "60"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DoubleAmmo/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="HyperPunch" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/HyperPunch"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/HyperPunch/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "HYPER PUNCH"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/HyperPunch/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/HyperPunch/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="Revolver" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/Revolver"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/Revolver/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "REVOLVER"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/Revolver/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "150"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/Revolver/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="TripleShot" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/TripleShot"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/TripleShot/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "TRIPLE SHOT"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/TripleShot/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "200"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/TripleShot/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="WhiteGlove" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/WhiteGlove"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/WhiteGlove/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "WHITE GLOVE  /  PUNCH"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/WhiteGlove/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "225"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/WhiteGlove/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="StrongPunch" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/StrongPunch"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/StrongPunch/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "STRONG PUNCH"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/StrongPunch/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "45"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/StrongPunch/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="ImaginaryDoor" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ImaginaryDoor"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ImaginaryDoor/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "IMAGINARY DOOR  /  Q"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ImaginaryDoor/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "55"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ImaginaryDoor/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="QuickFists" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/QuickFists"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/QuickFists/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "QUICK FISTS"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/QuickFists/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "30"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/QuickFists/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="DeepPockets" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DeepPockets"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DeepPockets/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "DEEP POCKETS"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DeepPockets/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "20"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/DeepPockets/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="ExtraLife" type="PanelContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Row" type="HBoxContainer" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraLife"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraLife/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "EXTRA LIFE"
+
+[node name="Price" type="Label" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraLife/Row"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Center/Panel/Margin/Content/Scroll/Pad/Items/ExtraLife/Row"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.38, 0.34, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_buy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_buy_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_buy_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_buy_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BUY"
+
+[node name="Footer" type="HBoxContainer" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Back" type="Button" parent="Center/Panel/Margin/Content/Footer"]
+custom_minimum_size = Vector2(180, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.92, 0.84, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.93, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.55, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_back")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "BACK"

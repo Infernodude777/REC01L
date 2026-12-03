@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://csrwkae54ig6v"]
+
+[ext_resource type="PackedScene" uid="uid://c2p3g6wk4ft1f" path="res://assets/ringmaster/ringmaster.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://coejn38lfabhy" path="res://scripts/ringmaster.gd" id="2_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_health_bar.tscn" id="3_health_bar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.13
+height = 0.74
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.14
+height = 0.76
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.1
+
+[node name="Ringmaster" type="CharacterBody3D" unique_id=1151336265]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("2_enemy")
+max_health = 320.0
+chase_speed = 1.7
+speed_spread = 0.15
+size_spread = 0.05
+
+[node name="clown" type="Node3D" parent="." unique_id=1231498755]
+transform = Transform3D(0.1257, 0, 0, 0, 0.1257, 0, 0, 0, 0.1257, 0, 0, 0)
+
+[node name="Model" parent="clown" unique_id=900904639 instance=ExtResource("1_model")]
+
+[node name="HealthBar" parent="." unique_id=8051879 instance=ExtResource("3_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1655723742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1884469300]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=1151121315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="HeadHurtbox" type="Area3D" parent="." unique_id=254750508]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+metadata/headshot = true
+
+[node name="Shape" type="CollisionShape3D" parent="HeadHurtbox" unique_id=325356761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("SphereShape3D_head")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1201930198]
+path_desired_distance = 0.25
+target_desired_distance = 0.45
+path_max_distance = 2.5
+height = 0.82
+radius = 0.15

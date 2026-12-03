@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://d4kiu0ahol26k" path="res://scenes/arena.tscn" id="1_arena"]
 [ext_resource type="PackedScene" uid="uid://caus6dlj6484m" path="res://scenes/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" uid="uid://b77tp1y58oyqt" path="res://scenes/clown.tscn" id="3_clown"]
 [ext_resource type="Script" uid="uid://dg1lso71gkpsq" path="res://scripts/game.gd" id="4_game"]
 [ext_resource type="PackedScene" path="res://scenes/crosshair.tscn" id="5_crosshair"]
 [ext_resource type="Script" uid="uid://b5dwrm8qimtqj" path="res://scripts/stat_bar.gd" id="7_stat_bar"]
@@ -13,9 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://b7ggq6xv13ypj" path="res://2d Assets/health_transp.png" id="13_health_label_art"]
 [ext_resource type="Texture2D" uid="uid://b1yf2k0h5xjwd" path="res://2d Assets/hunger_transp.png" id="14_hunger_frame_art"]
 [ext_resource type="PackedScene" uid="uid://bft345k6r3kfc" path="res://scenes/vignette.tscn" id="15_vignette_scene"]
-[ext_resource type="PackedScene" path="res://scenes/clown_gun.tscn" id="16_clown_gun"]
 [ext_resource type="PackedScene" path="res://scenes/bgmusic.tscn" id="17_bgmusic"]
 [ext_resource type="Texture2D" uid="uid://cid1thvlnqvhc" path="res://2d Assets/intro/punch_clown.png" id="18_life_art"]
+[ext_resource type="PackedScene" path="res://scenes/ammo_hud.tscn" id="19_ammo_hud"]
+[ext_resource type="PackedScene" path="res://scenes/coin_hud.tscn" id="20_coin_hud"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_life"]
 atlas = ExtResource("18_life_art")
@@ -53,24 +53,6 @@ script = ExtResource("4_game")
 [node name="Arena" parent="." unique_id=208424222 instance=ExtResource("1_arena")]
 
 [node name="Clowns" type="Node3D" parent="." unique_id=1209460800]
-
-[node name="ClownA" parent="Clowns" unique_id=56575277 instance=ExtResource("3_clown")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -6.5)
-
-[node name="ClownB" parent="Clowns" unique_id=1970950861 instance=ExtResource("3_clown")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.56, -5)
-
-[node name="ClownC" parent="Clowns" unique_id=232825993 instance=ExtResource("3_clown")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.56, -2.5)
-
-[node name="ClownGunA" parent="Clowns" unique_id=1002403957 instance=ExtResource("16_clown_gun")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.56, -3.6)
-
-[node name="ClownGunB" parent="Clowns" unique_id=1002403958 instance=ExtResource("16_clown_gun")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.56, -9.5)
-
-[node name="ClownGunC" parent="Clowns" unique_id=1002403959 instance=ExtResource("16_clown_gun")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.56, -6.5)
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=1390021133]
 visible = false
@@ -110,6 +92,10 @@ transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 0.6, 2)
 
 [node name="Vignette" parent="." unique_id=318282468 instance=ExtResource("15_vignette_scene")]
 
+[node name="AmmoHud" parent="." unique_id=261151586 instance=ExtResource("19_ammo_hud")]
+
+[node name="CoinHud" parent="." instance=ExtResource("20_coin_hud")]
+
 [node name="Crosshair" parent="." unique_id=500088367 instance=ExtResource("5_crosshair")]
 
 [node name="Lives" type="Control" parent="." unique_id=1837462901]
@@ -117,13 +103,13 @@ layout_mode = 3
 anchors_preset = 0
 offset_left = 28.0
 offset_top = 22.0
-offset_right = 268.0
+offset_right = 328.0
 offset_bottom = 90.0
 mouse_filter = 2
 
 [node name="Row" type="HBoxContainer" parent="Lives" unique_id=1837462902]
 layout_mode = 0
-offset_right = 216.0
+offset_right = 290.0
 offset_bottom = 59.0
 mouse_filter = 2
 theme_override_constants/separation = 6
@@ -145,6 +131,14 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Life3" type="TextureRect" parent="Lives/Row" unique_id=1837462905]
+custom_minimum_size = Vector2(68, 59)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_life")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Life4" type="TextureRect" parent="Lives/Row" unique_id=1837462999]
 custom_minimum_size = Vector2(68, 59)
 layout_mode = 2
 mouse_filter = 2
