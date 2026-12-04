@@ -1,19 +1,7 @@
-[gd_scene load_steps=16 format=3 uid="uid://b4e4ib0muah0f"]
+[gd_scene format=3 uid="uid://b4e4ib0muah0f"]
 
-[ext_resource type="Script" uid="uid://c75egbxejbymx" path="res://scripts/zen_popup.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://si5tiy50nha3" path="res://scripts/zen_popup.gd" id="1_script"]
 [ext_resource type="Theme" path="res://assets/fonts/kn_yuanmo_theme.tres" id="2_theme"]
-
-[sub_resource type="Gradient" id="Gradient_knob"]
-offsets = PackedFloat32Array(0, 0.7, 1)
-colors = PackedColorArray(1, 0.95, 0.8, 1, 1, 0.78, 0.4, 1, 1, 0.62, 0.28, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_knob"]
-gradient = SubResource("Gradient_knob")
-width = 24
-height = 24
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.05, 0.025, 0.035, 0.97)
@@ -26,9 +14,20 @@ corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
-shadow_color = Color(0, 0, 0, 0.6)
 shadow_size = 28
 shadow_offset = Vector2(0, 12)
+
+[sub_resource type="Gradient" id="Gradient_knob"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 1, 1, 0.78, 0.4, 1, 1, 0.62, 0.28, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_knob"]
+gradient = SubResource("Gradient_knob")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
 content_margin_left = 6.0
@@ -76,18 +75,6 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
-bg_color = Color(0.17, 0.06, 0.07, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.78, 0.4, 0.9)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
 bg_color = Color(0.24, 0.09, 0.09, 1)
 border_width_left = 1
@@ -100,37 +87,13 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_begin"]
-bg_color = Color(0.16, 0.055, 0.035, 0.95)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.17, 0.06, 0.07, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.85, 0.55, 0.2, 0.95)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_begin_hover"]
-bg_color = Color(0.26, 0.105, 0.045, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.82, 0.45, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_begin_pressed"]
-bg_color = Color(0.34, 0.14, 0.06, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.9, 0.6, 1)
+border_color = Color(1, 0.78, 0.4, 0.9)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -152,7 +115,43 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[node name="ZenPopup" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_begin"]
+bg_color = Color(0.16, 0.055, 0.035, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.55, 0.2, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_begin_pressed"]
+bg_color = Color(0.34, 0.14, 0.06, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_begin_hover"]
+bg_color = Color(0.26, 0.105, 0.045, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.82, 0.45, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ZenPopup" type="Control" unique_id=1923866450]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -160,21 +159,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1092464152]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 color = Color(0.02, 0.005, 0.015, 0.74)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=300240450]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,167 +180,375 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="Center"]
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1657530389]
 custom_minimum_size = Vector2(680, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=761149778]
 layout_mode = 2
-theme_override_constants/margin_left = 46
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 46
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 20
 
-[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin"]
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=149583822]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Center/Panel/Margin/Content"]
+[node name="Title" type="Label" parent="Center/Panel/Margin/Content" unique_id=90822648]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.93, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.22, 0.04, 0.05, 1)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 46
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
 text = "ZEN MODE"
 horizontal_alignment = 1
 
-[node name="Rule" type="ColorRect" parent="Center/Panel/Margin/Content"]
+[node name="Rule" type="ColorRect" parent="Center/Panel/Margin/Content" unique_id=1096790445]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 mouse_filter = 2
 color = Color(0.62, 0.2, 0.17, 0.9)
 
-[node name="PuncherRow" type="VBoxContainer" parent="Center/Panel/Margin/Content"]
+[node name="Roster" type="GridContainer" parent="Center/Panel/Margin/Content" unique_id=1204557901]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+columns = 2
 
-[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/PuncherRow"]
+[node name="PuncherRow" type="VBoxContainer" parent="Center/Panel/Margin/Content/Roster" unique_id=711120253]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/Roster/PuncherRow" unique_id=855748777]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="Center/Panel/Margin/Content/PuncherRow/Head"]
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Roster/PuncherRow/Head" unique_id=59848038]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
 theme_override_font_sizes/font_size = 17
 text = "PUNCHERS"
 
-[node name="Value" type="Label" parent="Center/Panel/Margin/Content/PuncherRow/Head"]
-custom_minimum_size = Vector2(80, 0)
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Roster/PuncherRow/Head" unique_id=1857750004]
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 28
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
 text = "3"
 horizontal_alignment = 2
 
-[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/PuncherRow"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/Roster/PuncherRow" unique_id=626951924]
+custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
-theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
 theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
-theme_override_styles/slider = SubResource("StyleBoxFlat_track")
-min_value = 0.0
 max_value = 10.0
-step = 1.0
 value = 3.0
+scrollable = false
 tick_count = 11
 ticks_on_borders = true
-scrollable = false
 
-[node name="ShooterRow" type="VBoxContainer" parent="Center/Panel/Margin/Content"]
+[node name="ShooterRow" type="VBoxContainer" parent="Center/Panel/Margin/Content/Roster" unique_id=2055095975]
 layout_mode = 2
-theme_override_constants/separation = 4
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
 
-[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/ShooterRow"]
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/Roster/ShooterRow" unique_id=250869338]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="Center/Panel/Margin/Content/ShooterRow/Head"]
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Roster/ShooterRow/Head" unique_id=163019358]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
 theme_override_font_sizes/font_size = 17
 text = "SHOOTERS"
 
-[node name="Value" type="Label" parent="Center/Panel/Margin/Content/ShooterRow/Head"]
-custom_minimum_size = Vector2(80, 0)
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Roster/ShooterRow/Head" unique_id=795398204]
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 28
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
 text = "2"
 horizontal_alignment = 2
 
-[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/ShooterRow"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/Roster/ShooterRow" unique_id=83746321]
+custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
-theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
 theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
-theme_override_styles/slider = SubResource("StyleBoxFlat_track")
-min_value = 0.0
 max_value = 10.0
-step = 1.0
 value = 2.0
+scrollable = false
 tick_count = 11
 ticks_on_borders = true
+
+[node name="MimeRow" type="VBoxContainer" parent="Center/Panel/Margin/Content/Roster" unique_id=1011532332]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/Roster/MimeRow" unique_id=841005640]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Roster/MimeRow/Head" unique_id=963435493]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+text = "MIMES"
+
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Roster/MimeRow/Head" unique_id=732110308]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/Roster/MimeRow" unique_id=1656537693]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
+max_value = 10.0
+value = 2.0
 scrollable = false
+tick_count = 11
+ticks_on_borders = true
 
-[node name="HealthRow" type="VBoxContainer" parent="Center/Panel/Margin/Content"]
+[node name="SlapstickRow" type="VBoxContainer" parent="Center/Panel/Margin/Content/Roster" unique_id=1735930674]
 layout_mode = 2
-theme_override_constants/separation = 4
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
 
-[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/HealthRow"]
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/Roster/SlapstickRow" unique_id=1090497508]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="Center/Panel/Margin/Content/HealthRow/Head"]
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Roster/SlapstickRow/Head" unique_id=2054850657]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+text = "SLAPSTICK"
+
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Roster/SlapstickRow/Head" unique_id=671153888]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/Roster/SlapstickRow" unique_id=1721541689]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
+max_value = 10.0
+value = 2.0
+scrollable = false
+tick_count = 11
+ticks_on_borders = true
+
+[node name="StrongmanRow" type="VBoxContainer" parent="Center/Panel/Margin/Content/Roster" unique_id=1362094718]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/Roster/StrongmanRow" unique_id=1273645108]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Roster/StrongmanRow/Head" unique_id=1490736153]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+text = "STRONGMAN"
+
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Roster/StrongmanRow/Head" unique_id=1130548272]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/Roster/StrongmanRow" unique_id=1809253019]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
+max_value = 10.0
+scrollable = false
+tick_count = 11
+ticks_on_borders = true
+
+[node name="RingmasterRow" type="VBoxContainer" parent="Center/Panel/Margin/Content/Roster" unique_id=1650352517]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/Roster/RingmasterRow" unique_id=1751572522]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Roster/RingmasterRow/Head" unique_id=916221948]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+text = "RINGMASTER"
+
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Roster/RingmasterRow/Head" unique_id=189957974]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/Roster/RingmasterRow" unique_id=846276379]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
+max_value = 10.0
+value = 2.0
+scrollable = false
+tick_count = 11
+ticks_on_borders = true
+
+[node name="BalloonRow" type="VBoxContainer" parent="Center/Panel/Margin/Content/Roster" unique_id=1590050996]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/Roster/BalloonRow" unique_id=368382505]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/Roster/BalloonRow/Head" unique_id=1468121778]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+text = "BALLOON"
+
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/Roster/BalloonRow/Head" unique_id=907244174]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 2
+
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/Roster/BalloonRow" unique_id=1672121619]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
+max_value = 10.0
+value = 2.0
+scrollable = false
+tick_count = 11
+ticks_on_borders = true
+
+[node name="HealthRow" type="VBoxContainer" parent="Center/Panel/Margin/Content" unique_id=966644439]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Head" type="HBoxContainer" parent="Center/Panel/Margin/Content/HealthRow" unique_id=1578056173]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/HealthRow/Head" unique_id=2146466856]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
 theme_override_font_sizes/font_size = 17
 text = "HEALTH"
 
-[node name="Value" type="Label" parent="Center/Panel/Margin/Content/HealthRow/Head"]
-custom_minimum_size = Vector2(80, 0)
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/HealthRow/Head" unique_id=2065505578]
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 28
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
 text = "150"
 horizontal_alignment = 2
 
-[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/HealthRow"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Slider" type="HSlider" parent="Center/Panel/Margin/Content/HealthRow" unique_id=1588366801]
+custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_icons/grabber = SubResource("GradientTexture2D_knob")
-theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
 theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_knob")
+theme_override_icons/grabber_disabled = SubResource("GradientTexture2D_knob")
+theme_override_styles/slider = SubResource("StyleBoxFlat_track")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill_lit")
-theme_override_styles/slider = SubResource("StyleBoxFlat_track")
 min_value = 50.0
 max_value = 500.0
 step = 10.0
 value = 150.0
+scrollable = false
 tick_count = 10
 ticks_on_borders = true
-scrollable = false
 
-[node name="LivesRow" type="HBoxContainer" parent="Center/Panel/Margin/Content"]
+[node name="LivesRow" type="HBoxContainer" parent="Center/Panel/Margin/Content" unique_id=1461794988]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="Center/Panel/Margin/Content/LivesRow"]
+[node name="Name" type="Label" parent="Center/Panel/Margin/Content/LivesRow" unique_id=266255054]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.95, 0.88, 1)
@@ -351,22 +556,22 @@ theme_override_font_sizes/font_size = 17
 text = "LIVES"
 vertical_alignment = 1
 
-[node name="Value" type="Label" parent="Center/Panel/Margin/Content/LivesRow"]
-custom_minimum_size = Vector2(80, 0)
+[node name="Value" type="Label" parent="Center/Panel/Margin/Content/LivesRow" unique_id=871050240]
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.04, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 28
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
 text = "INFINITE"
 horizontal_alignment = 2
 
-[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/Content"]
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/Content" unique_id=1545036602]
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Back" type="Button" parent="Center/Panel/Margin/Content/Buttons"]
+[node name="Back" type="Button" parent="Center/Panel/Margin/Content/Buttons" unique_id=1934961512]
 custom_minimum_size = Vector2(170, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -381,7 +586,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "BACK"
 
-[node name="Begin" type="Button" parent="Center/Panel/Margin/Content/Buttons"]
+[node name="Begin" type="Button" parent="Center/Panel/Margin/Content/Buttons" unique_id=895909228]
 custom_minimum_size = Vector2(210, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2

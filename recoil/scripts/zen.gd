@@ -1,21 +1,31 @@
 extends Node
 
-signal changed
+const MAX_PER_KIND := 10
 
 var active := false
-var punchers := 3
-var shooters := 2
+var counts := {
+	"punchers": 3,
+	"shooters": 2,
+	"mimes": 0,
+	"slapsticks": 0,
+	"strongmen": 0,
+	"ringmasters": 0,
+	"balloons": 0,
+}
+
 var health := 150.0
 
-func begin(p: int, s: int, h: float) -> void:
-	punchers = clampi(p, 0, 10)
-	shooters = clampi(s, 0, 10)
-	if punchers == 0 and shooters == 0:
-		punchers = 1
+func begin(roster: Dictionary, h: float) -> void:
+	var next := {}
+	var total := 0
+	for kind in counts:
+		next[kind] = clampi(int(roster.get(kind, 0)), 0, MAX_PER_KIND)
+		total += int(next[kind])
+	if total == 0:
+		next["punchers"] = 1
+	counts = next
 	health = clampf(h, 50.0, 500.0)
 	active = true
-	changed.emit()
 
 func stop() -> void:
 	active = false
-	changed.emit()

@@ -5,8 +5,8 @@ enum Phase { CHASE, WINDUP, RECOVER, DASH, PRONE }
 @export_group("Smack")
 @export var smack_damage := 7.0
 @export var smack_reach := 1.05
-@export var smack_windup := 0.30
-@export var smack_recover := 0.40
+@export var smack_windup := 0.26
+@export var smack_recover := 0.32
 
 @export_group("Dash")
 @export var dash_speed := 5.2
@@ -15,7 +15,7 @@ enum Phase { CHASE, WINDUP, RECOVER, DASH, PRONE }
 @export var dash_max_range := 5.2
 @export var dash_hit_range := 0.85
 @export var dash_damage := 9.0
-@export var dash_cooldown := 5.0
+@export var dash_cooldown := 4.0
 
 @export_group("Pratfall")
 @export var prone_time := 0.90
@@ -95,12 +95,12 @@ func step(delta: float, direction: Vector3, speed: float) -> void:
 	update_animation()
 
 func begin_smack(flat: Vector3) -> void:
+	end_duck()
 	phase = Phase.WINDUP
 	phase_timer = smack_windup
 	velocity.x = 0.0
 	velocity.z = 0.0
 	face_towards(flat, 1.0)
-	pose(0.18, 0.0)
 
 func tick_windup(delta: float, to_player: Vector3, distance: float) -> void:
 	phase_timer -= delta
@@ -108,14 +108,14 @@ func tick_windup(delta: float, to_player: Vector3, distance: float) -> void:
 	velocity.z = move_toward(velocity.z, 0.0, acceleration * delta)
 	apply_gravity(delta)
 	move_and_slide()
+	pose_clip("SmackWindup", clampf(1.0 - phase_timer / maxf(smack_windup, 0.01), 0.0, 1.0))
 	if phase_timer > 0.0:
 		return
-	pose(-0.30, 0.0)
 	if distance <= smack_reach + 0.15 and absf(to_player.y) < 0.7:
 		land_smack()
-		attack_timer = randf_range(1.0, 1.7)
+		attack_timer = randf_range(0.8, 1.3)
 	else:
-		attack_timer = 0.35
+		attack_timer = 0.2
 	phase = Phase.RECOVER
 	phase_timer = smack_recover
 
@@ -125,20 +125,21 @@ func tick_recover(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, 0.0, acceleration * delta)
 	apply_gravity(delta)
 	move_and_slide()
+	pose_clip("SmackCrack", clampf(1.0 - phase_timer / maxf(smack_recover, 0.01), 0.0, 1.0))
 	if phase_timer <= 0.0:
-		clear_pose()
+		attack_rest()
 		phase = Phase.CHASE
 
 func begin_dash(flat: Vector3) -> void:
 	if flat.length_squared() < 0.0001:
 		return
+	end_duck()
 	phase = Phase.DASH
 	dash_left = dash_time
 	dash_hit = false
 	dash_dir = flat.normalized()
 	dash_cd = dash_cooldown
 	face_towards(dash_dir, 1.0)
-	pose(-0.40, 0.02)
 	if pathfinder != null:
 		pathfinder.reset()
 
@@ -150,6 +151,7 @@ func tick_dash(delta: float, distance: float, flat: Vector3) -> void:
 	move_and_slide()
 	check_bounce()
 	update_animation()
+	pose_clip("Dash", (dash_time - dash_left) / maxf(dash_time, 0.01))
 	if distance < 0.25 and flat.length_squared() > 0.0001:
 		face_towards(flat, 1.0)
 	if not dash_hit and distance <= dash_hit_range and absf(player.global_position.y - global_position.y) < 0.8:
@@ -157,7 +159,7 @@ func tick_dash(delta: float, distance: float, flat: Vector3) -> void:
 		hit_player(dash_damage)
 		attack_timer = randf_range(1.0, 1.5)
 	if dash_hit:
-		clear_pose()
+		attack_rest()
 		phase = Phase.RECOVER
 		phase_timer = smack_recover
 		return
@@ -175,6 +177,7 @@ func trip() -> void:
 	attack_timer = prone_time
 	if pathfinder != null:
 		pathfinder.reset()
+	attack_rest()
 	if model != null:
 		model.rotation = Vector3(model_home_rotation.x - 1.35, model_home_rotation.y, model_home_rotation.z + 0.25)
 		model.position = model_home_position + Vector3(0.0, -0.02, 0.18)
@@ -190,20 +193,8 @@ func tick_prone(delta: float) -> void:
 		return
 	prone = false
 	phase = Phase.CHASE
-	clear_pose()
-	attack_timer = randf_range(0.6, 1.0)
-
-func pose(pitch: float, lift: float) -> void:
-	if model == null:
-		return
-	model.rotation = Vector3(model_home_rotation.x + pitch, model_home_rotation.y, model_home_rotation.z)
-	model.position = model_home_position + Vector3(0.0, lift, 0.0)
-
-func clear_pose() -> void:
-	if model == null:
-		return
-	model.rotation = model_home_rotation
-	model.position = model_home_position
+	attack_rest()
+	attack_timer = randf_range(0.5, 0.9)
 
 func land_smack() -> void:
 	hit_player(smack_damage)
@@ -228,3 +219,4 @@ func reset_stance() -> void:
 	phase_timer = 0.0
 	dash_left = 0.0
 	dash_hit = false
+	attack_rest()

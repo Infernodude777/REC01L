@@ -13,9 +13,8 @@ recoil-build/
 .DS_Store
 Thumbs.db
 
-# Local agent tool metadata
-.freebuff/
-.codebuff/
+# Python caches
+__pycache__/
 
 # Blender source assets (kept locally, not part of the game repo)
 blender/

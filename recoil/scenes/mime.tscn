@@ -20,7 +20,7 @@ collision_layer = 4
 collision_mask = 9
 script = ExtResource("2_enemy")
 max_health = 220.0
-chase_speed = 1.8
+chase_speed = 2.25
 speed_spread = 0.15
 size_spread = 0.05
 

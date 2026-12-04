@@ -12,6 +12,7 @@ const BOSS_REACH := [
 	"slam_radius",
 	"slam_outer_radius",
 	"slam_range",
+	"charge_range",
 	"whip_range",
 	"smack_reach",
 	"dash_hit_range",
@@ -24,11 +25,13 @@ const BOSS_REACH := [
 const BOSS_SPEED := [
 	"chase_speed",
 	"move_speed",
+	"charge_speed",
 ]
 const BOSS_WINDUP := [
 	"punch_windup",
 	"shove_windup",
 	"slam_windup",
+	"charge_windup",
 	"whip_windup",
 	"smack_windup",
 ]
@@ -40,6 +43,8 @@ const BOSS_COOLDOWN := [
 	"slam_cooldown",
 	"whip_recover",
 	"whip_cooldown",
+	"charge_cooldown",
+	"phase_cooldown",
 	"smack_recover",
 	"dash_cooldown",
 	"wall_cooldown",
@@ -130,6 +135,7 @@ var launch_grace := 0.0
 var climb_stop_y := 0.0
 var climbing := false
 var current_animation := ""
+var attack_clip := ""
 
 var body_shape: CollisionShape3D
 var stand_shape: Shape3D
@@ -165,7 +171,7 @@ func _ready() -> void:
 		model.scale = model_scale
 		model_home_position = model.position
 		model_home_rotation = model.rotation
-	agent = get_node_or_null("NavigationAgent3D") as NavigationAgent3D
+		agent = get_node_or_null("NavigationAgent3D") as NavigationAgent3D
 	body_shape = get_node_or_null("Body") as CollisionShape3D
 	if body_shape != null:
 		var capsule := body_shape.shape as CapsuleShape3D
@@ -570,6 +576,7 @@ func knockback(direction: Vector3, force: float, lift: float, lock: float) -> vo
 	velocity.z = flat.z * force
 	velocity.y = maxf(velocity.y, lift)
 	knockback_lock = lock
+	attack_rest()
 	hop_timer = maxf(hop_timer, 0.4)
 	punch_timer = 0.0
 	attack_timer = maxf(attack_timer, 0.4)
@@ -765,6 +772,30 @@ func check_bounce() -> void:
 		return
 	velocity.y = -fall_speed * bounce_restitution
 
+# Attack animation. The attack clips ship in the GLBs from the Blender sources;
+# the AI timers scrub them, so the strike still lands on each enemy's own
+# wind-up and recovery values.
+func pose_clip(clip_name: String, progress: float) -> void:
+	if anim_player == null or not anim_player.has_animation(clip_name):
+		return
+	if attack_clip != clip_name:
+		attack_clip = clip_name
+		current_animation = clip_name
+		anim_player.speed_scale = 1.0
+		anim_player.play(clip_name)
+		anim_player.pause()
+	var length := anim_player.get_animation(clip_name).length
+	anim_player.seek(length * clampf(progress, 0.0, 1.0), true)
+
+func attack_rest() -> void:
+	attack_clip = ""
+	current_animation = ""
+	if model == null:
+		return
+	model.scale = model_scale
+	model.rotation = model_home_rotation
+	model.position = model_home_position
+
 func update_bob(horizontal: float) -> void:
 	if model == null:
 		return
@@ -777,7 +808,7 @@ func update_bob(horizontal: float) -> void:
 func update_animation() -> void:
 	var horizontal := Vector2(velocity.x, velocity.z).length()
 	update_bob(horizontal)
-	if punch_timer > 0.0:
+	if attack_clip != "" or punch_timer > 0.0:
 		return
 	if horizontal < 0.25:
 		play_animation("Idle")
@@ -828,6 +859,7 @@ func die() -> void:
 	alive = false
 	stun_cooldown_timer = 0.0
 	punch_timer = 0.0
+	attack_clip = ""
 	retreat_pending = false
 	velocity = Vector3.ZERO
 	reset_stance()

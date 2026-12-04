@@ -113,6 +113,16 @@ const VETERAN_SCENES := {
 	"balloon": preload("res://scenes/balloon.tscn"),
 }
 
+const ZEN_SCENES := {
+	"punchers": CLOWN_SCENE,
+	"shooters": CLOWN_GUN_SCENE,
+	"mimes": MIME_SCENE,
+	"slapsticks": preload("res://scenes/slapstick.tscn"),
+	"strongmen": preload("res://scenes/strongman.tscn"),
+	"ringmasters": preload("res://scenes/ringmaster.tscn"),
+	"balloons": preload("res://scenes/balloon.tscn"),
+}
+
 @onready var arena: Node3D = $Arena
 @onready var clowns: Node3D = $Clowns
 @onready var spawn_points: Node3D = get_node_or_null("SpawnPoints")
@@ -223,7 +233,7 @@ func apply_level() -> void:
 	level_config = Levels.combat_config()
 	if zen:
 		kills_to_win = 0
-		spawn_roster(Zen.punchers, Zen.shooters)
+		spawn_zen_roster(Zen.counts)
 		apply_zen_health()
 		return
 	var config := level_config
@@ -275,16 +285,24 @@ func apply_zen_health() -> void:
 	player.health_max = Zen.health
 	player.health = Zen.health
 
-func spawn_roster(punchers: int, shooters: int, mimes := 0, start_slot := 0) -> int:
+func spawn_zen_roster(counts: Dictionary) -> void:
 	var markers := spawn_markers()
-	var slot := start_slot
+	var slot := 0
+	for kind in counts:
+		var scene: PackedScene = ZEN_SCENES.get(kind, null)
+		if scene == null:
+			continue
+		for i in int(counts[kind]):
+			slot = spawn_enemy(scene, markers, slot)
+
+func spawn_roster(punchers: int, shooters: int, mimes: int, slot := 0) -> void:
+	var markers := spawn_markers()
 	for i in punchers:
 		slot = spawn_enemy(CLOWN_SCENE, markers, slot)
 	for i in shooters:
 		slot = spawn_enemy(CLOWN_GUN_SCENE, markers, slot)
 	for i in mimes:
 		slot = spawn_enemy(MIME_SCENE, markers, slot)
-	return slot
 
 func spawn_wave() -> void:
 	var roster := wave_punchers + wave_shooters + wave_mimes

@@ -19,6 +19,14 @@ const CLIMB_RISE := 2.5
 @export var pop_radius := 1.3
 @export var contact_radius := 0.72
 
+@export_group("Pounce")
+@export var pounce_range := 2.0
+@export var pounce_windup := 0.34
+@export var pounce_time := 0.22
+@export var pounce_speed := 5.2
+@export var pounce_cooldown := 2.6
+@export var pounce_inflate := 1.22
+
 @export_group("Boss")
 @export var contact_damage := 16.0
 @export var contact_cooldown := 0.9
@@ -28,6 +36,10 @@ const CLIMB_RISE := 2.5
 var time_alive := 0.0
 var hover_offset := 0.0
 var contact_cd := 0.0
+var pounce_cd := 0.0
+var pounce_timer := 0.0
+var pounce_dir := Vector3.ZERO
+var pouncing := false
 var boss := false
 var nav_path := PackedVector3Array()
 var nav_step := 0
@@ -53,6 +65,7 @@ func _physics_process(delta: float) -> void:
 	stun_cooldown_timer = maxf(stun_cooldown_timer - delta, 0.0)
 	knockback_lock = maxf(knockback_lock - delta, 0.0)
 	contact_cd = maxf(contact_cd - delta, 0.0)
+	pounce_cd = maxf(pounce_cd - delta, 0.0)
 	climb_boost = maxf(climb_boost - delta, 0.0)
 	time_alive += delta
 	if stunned:
@@ -72,7 +85,12 @@ func _physics_process(delta: float) -> void:
 	var flat := Vector3(to_player.x, 0.0, to_player.z)
 	var distance := flat.length()
 	face_towards(flat, delta)
-	drift(delta, flat, distance)
+	if pounce_timer > 0.0:
+		tick_pounce(delta)
+	else:
+		drift(delta, flat, distance)
+		if pounce_cd <= 0.0 and distance <= pounce_range and absf(to_player.y) <= 1.2:
+			begin_pounce(flat)
 	apply_gravity(delta)
 	move_and_slide()
 	check_bounce()
@@ -82,6 +100,38 @@ func _physics_process(delta: float) -> void:
 			contact()
 		else:
 			die()
+
+func begin_pounce(flat: Vector3) -> void:
+	pounce_cd = pounce_cooldown
+	pounce_timer = pounce_windup + pounce_time
+	pouncing = false
+	pounce_dir = flat.normalized() if flat.length_squared() > 0.0001 else -global_basis.z
+	velocity.x = 0.0
+	velocity.z = 0.0
+	puff(Vector3(pounce_inflate, pounce_inflate, pounce_inflate), pounce_windup)
+
+func tick_pounce(delta: float) -> void:
+	pounce_timer -= delta
+	if pounce_timer > pounce_time:
+		velocity.x = move_toward(velocity.x, 0.0, drift_accel * delta)
+		velocity.z = move_toward(velocity.z, 0.0, drift_accel * delta)
+		return
+	if not pouncing:
+		pouncing = true
+		velocity.x = pounce_dir.x * pounce_speed
+		velocity.z = pounce_dir.z * pounce_speed
+		puff(Vector3(0.94, 0.9, 0.94), pounce_time)
+	if pounce_timer <= 0.0:
+		pouncing = false
+		puff(Vector3.ONE, 0.25)
+
+func puff(target: Vector3, time: float) -> void:
+	if model == null:
+		return
+	if laugh_tween != null:
+		laugh_tween.kill()
+	laugh_tween = create_tween()
+	laugh_tween.tween_property(model, "scale", model_scale * target, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func contact() -> void:
 	if contact_cd > 0.0:
@@ -198,6 +248,8 @@ func promote_boss(tuning: Dictionary) -> void:
 func die() -> void:
 	if not alive:
 		return
+	pounce_timer = 0.0
+	pouncing = false
 	if death_blast:
 		explode()
 	super.die()

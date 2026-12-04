@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/slam_telegraph.gd" id="1_telegraph"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_danger"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.36, 0.2, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweep"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.82, 0.55, 0.85)
+
+[sub_resource type="TorusMesh" id="TorusMesh_danger"]
+inner_radius = 0.95
+rings = 64
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_sweep"]
+inner_radius = 0.88
+rings = 64
+ring_segments = 8
+
+[node name="SlamTelegraph" type="Node3D"]
+script = ExtResource("1_telegraph")
+
+[node name="Danger" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_danger")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_danger")
+
+[node name="Sweep" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_sweep")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_sweep")
