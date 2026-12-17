@@ -1,25 +1,39 @@
 # REC01L
 
-A game created for Hack Club Haven
+A game created for Hack Club Haven, I wanted to practice and learn some Godot 3D
+and I thought a circus horror FPS would be fun
 
-## Overview
+![REC01L gameplay](recoil/docs/gameplay.gif)
 
-This game is an fps shooter game that has the setting of a circus and horror
-theme. Fight clowns and level up your build.
+![REC01L screenshot](recoil/docs/screenshot.png)
+
+## Controls
+
+WASD: move
+Space: jump
+Shift: slide
+C: sidestep
+LMB: shoot/punch
+RMB: Scope/charge hyper punch (if purchased)
+1-4: switch weapons
+Q: Place imaginary door (when purchased)
+Delete: Restart level
+
+## How to play
+
+Shoot clowns, and pick up cloins when they drop
+You have 3 lives (plus extra life if u buy)
+There are 6 stages and 42 levels + a tutorial, each ending with a boss
+Spend coins in the shop to get upgrades
+Use zen mode to have unlimited lives and test out things
+
+## How to run
+# in browser
+Open https://infernodude777.itch.io/rec0il, scroll down, and click start game
+# app (windows only)
+download from https://infernodude777.itch.io/rec0il and then run the exe file
 
 ## AI Usage
 
 I used AI to debug and help teach me coding, only a little bit of code was AI
 - not much at all.
-
-## How to play
-
-In the browser, at https://infernodude777.itch.io/rec0il, click Run Game and then Play to start. 
-OR
-Download the game at the same link (windows only), and run it the same way for a much faster and smoother experience
-
-To play, use WASD to move, left click to shoot, right click to scope, space to jump, and shift to slide (all detailed in the tutorial level)
-
-## Banner image:
-
-https://img.itch.zone/aW1nLzMyMzQ1Nzg2LmpwZw==/original/V2M7nB.jpg
