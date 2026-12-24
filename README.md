@@ -27,6 +27,13 @@ There are 6 stages and 42 levels + a tutorial, each ending with a boss
 Spend coins in the shop to get upgrades
 Use zen mode to have unlimited lives and test out things
 
+## how to run locally [windows only]
+
+scroll down on the site
+click downlod
+run the executable
+play like described below in how to run in browser
+
 ## How to run
 # in browser
 Open https://infernodude777.itch.io/rec0il, scroll down, and click start game
