@@ -44,3 +44,13 @@ download from https://infernodude777.itch.io/rec0il and then run the exe file
 
 I used AI to debug and help teach me coding, only a little bit of code was AI
 - not much at all.
+
+## What I changed since haven
+- Added the levels system
+- added bosses, a shop, new arenas, and new enemies
+- new weapons
+- white glove
+- upgrades
+- cloins
+- balance changes
+- improved the ZEN mode
